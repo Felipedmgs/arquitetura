@@ -100,4 +100,39 @@ describe("OrderController", () => {
         });
     });
 
+
+    it("should return 500 when an unexpected error occurs", async () => {
+        // ARRANGE
+        //estpu simiulando uma premises com falha
+        const createOrderUseCase = {
+            execute: jest.fn().mockRejectedValue(
+                new Error("Database unavailable")
+            )
+        } as unknown as CreateOrderUseCase;
+
+        //res
+        const res = {
+            //usamos o mockReturnThis para simular o comportamento do método status, que retorna o próprio objeto res para permitir encadeamento de chamadas
+            status: jest.fn().mockReturnThis(),
+            json: jest.fn()
+        } as unknown as Response;
+
+
+        const req = {
+            body: {
+                customerId: 123,
+                items: [
+                    { productId: 100, quantity: 2, unitPrice: 10 }
+                ]
+            }
+        } as Request;
+
+        // Criamos o Controller, injetando sua dependência
+        const controller = new OrderController(createOrderUseCase);
+
+        //ACT: executaamos o const first = useContext(second)
+        
+        await controller.create(req, res);
+    });
+
 });
