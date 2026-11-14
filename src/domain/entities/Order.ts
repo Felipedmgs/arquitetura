@@ -11,7 +11,8 @@ export class Order {
 
   constructor(
     public readonly customerId: number,
-    public readonly items: OrderItem[]
+    public readonly items: OrderItem[],
+    public readonly id?: number
   ) {
     this.validate();
   }

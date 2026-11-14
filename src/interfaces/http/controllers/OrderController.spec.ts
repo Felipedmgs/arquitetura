@@ -130,9 +130,18 @@ describe("OrderController", () => {
         // Criamos o Controller, injetando sua dependência
         const controller = new OrderController(createOrderUseCase);
 
-        //ACT: executaamos o const first = useContext(second)
-        
+        //ACT: executamos o controller
         await controller.create(req, res);
+
+
+        //ASSERT - confere o resultado        
+        expect(res.status).toHaveBeenCalledWith(500);
+
+        expect(res.json).toHaveBeenCalledWith({
+            error: "Internal server error"
+        });
+
+
     });
 
 });
