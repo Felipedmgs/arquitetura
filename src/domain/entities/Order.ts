@@ -6,8 +6,25 @@ export type OrderItem = {
   unitPrice: number;
 };
 
+export type OrderStatus =
+  | "CREATED"
+  | "ACCEPTED"
+  | "INVOICED"
+  | "DELIVERED"
+  | "CANCELED";
+
 export class Order {
-  public readonly status = "CREATED";
+  //  public readonly status = "CREATED";
+  private _status: OrderStatus = "CREATED";
+
+  // Define the allowed transitions for each status90regra esta aqui
+  private static readonly allowedTransitions: Record<OrderStatus, OrderStatus[]> = {
+    CREATED: ["ACCEPTED", "CANCELED"],
+    ACCEPTED: ["INVOICED", "CANCELED"],
+    INVOICED: ["DELIVERED"],
+    DELIVERED: [],
+    CANCELED: []
+  };
 
   constructor(
     public readonly customerId: number,
@@ -16,6 +33,24 @@ export class Order {
   ) {
     this.validate();
   }
+
+  public get status(): OrderStatus {
+    // Retorne a propriedade privada aqui
+    return this._status;
+  }
+
+  public updateStatus(newStatus: OrderStatus): void {
+    const allowed = Order.allowedTransitions[this.status];
+
+    if (!allowed.includes(newStatus)) {
+      throw new DomainError(
+        `Invalid status transition from ${this.status} to ${newStatus}`
+      );
+    }
+
+    this._status = newStatus;
+  }
+
 
   private validate(): void {
     // O pedido deve possuir pelo menos um item
@@ -28,7 +63,7 @@ export class Order {
     // Validação dos itens
     for (const item of this.items) {
       if (!Number.isInteger(item.quantity) || item.quantity <= 0) {
-       throw new DomainError(
+        throw new DomainError(
           "Quantity must be greater than zero"
         );
       }

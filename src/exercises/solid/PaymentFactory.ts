@@ -1,3 +1,11 @@
+
+import {
+  PaymentGateway,
+  PixPayment,
+  CreditCardPayment,
+  BoletoPayment
+} from "./final";
+
 class PaymentFactory {
     static create(method: string): PaymentGateway {
 

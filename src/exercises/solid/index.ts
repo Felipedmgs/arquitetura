@@ -1,3 +1,8 @@
+import {
+  DiscountStrategy,
+  NegativeDiscountStrategy
+} from "./DiscountStrategy";
+
 function calculateFinalPrice(
   strategy: DiscountStrategy,
   total: number

@@ -1,13 +1,13 @@
 
-interface PaymentGateway {
+export interface PaymentGateway {
   pay(amount: number): boolean;
 }
 
-interface RefundablePayment {
+export interface RefundablePayment {
   refund(amount: number): void;
 }
 
-class PixPayment implements PaymentGateway, RefundablePayment {
+export class PixPayment implements PaymentGateway, RefundablePayment {
   pay(amount: number): boolean {
     console.log("Pagamento PIX:", amount);
     return true;
@@ -18,14 +18,14 @@ class PixPayment implements PaymentGateway, RefundablePayment {
   }
 }
 
-class CreditCardPayment implements PaymentGateway {
+export class CreditCardPayment implements PaymentGateway {
   pay(amount: number): boolean {
     console.log("Pagamento cartão:", amount);
     return true;
   }
 }
 
-class BoletoPayment implements PaymentGateway {
+export class BoletoPayment implements PaymentGateway {
   pay(amount: number): boolean {
     console.log("Pagamento boleto:", amount);
     return true;
